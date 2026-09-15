@@ -1,0 +1,621 @@
+import { COUNTRIES, LANGUAGES } from "@/lib/catalog";
+
+const countryNames: Record<string, string> = Object.fromEntries(
+  COUNTRIES.map((c) => [c.code, c.label]),
+);
+const languageNames: Record<string, string> = Object.fromEntries(
+  LANGUAGES.map((l) => [l.code, l.label]),
+);
+
+export const en = {
+  common: {
+    save: "Save",
+    saving: "Saving",
+    savedAt: (p: { time: string }) => `Saved at ${p.time}`,
+    unsaved: "Unsaved changes",
+    delete: "Delete",
+    deleteIt: "Delete it",
+    keepIt: "Keep it",
+    deleting: "Deleting",
+    copy: "Copy",
+    copied: "Copied",
+    download: "Download",
+    starting: "Starting",
+    tryAgain: "Try again",
+    trySavingAgain: "Try saving again",
+    characters: (p: { used: number; limit: number }) => `${p.used} of ${p.limit} characters`,
+    words: (p: { count: string }) => `${p.count} words`,
+    nothingYet: "Nothing here yet. Use the button below to add the first entry.",
+    removeEntry: (p: { index: number }) => `Remove entry ${p.index}`,
+    saveFailed: "The save did not go through.",
+  },
+
+  nav: {
+    brand: "SEO Content Intelligence",
+    newResearch: "New research",
+    history: "History",
+    settings: "Settings",
+    tutorial: "Tutorial",
+    signIn: "Sign in",
+    signUp: "Sign up",
+    account: "Account",
+    aiReady: (p: { name: string }) => `AI ${p.name}`,
+    aiUnset: "AI not set",
+    serpReady: (p: { name: string }) => `SERP ${p.name}`,
+    serpUnset: "SERP not set",
+    aiTitle: "AI provider",
+    serpTitle: "Search results provider",
+    switchLanguage: (p: { target: string }) => `Switch to ${p.target}`,
+  },
+
+  footer: {
+    note: "You bring your own API keys. Nothing you run is charged to anyone else.",
+    support: "Support this tool",
+    opensNewTab: (p: { name: string }) => `${p.name}, opens in a new tab`,
+  },
+
+  home: {
+    title: "Start a research job",
+    intro:
+      "The tool reads the top ten organic results for your keyword in the region you pick, classifies what kind of page wins, and scores how well your chosen format fits. You approve that score before anything is written.",
+    needKeys:
+      "You have not added your API keys yet. The tutorial walks through getting both of them free, in about ten minutes.",
+    openTutorial: "Open the tutorial",
+  },
+
+  research: {
+    keyword: "Target keyword",
+    keywordPlaceholder: "7 destinasi wisata dekat pantai carita",
+    country: "Target country",
+    countryHint: "Search results are pulled from this Google region.",
+    language: "Content language",
+    languageHint: "The language everything readable is written in.",
+    contentType: "Content type",
+    depth: "How far to run",
+    depthHint: "You can change this later, before generation starts.",
+    manualToggle: "Supply the ranking URLs yourself",
+    manualAside: "Skip the search provider",
+    manualLabel: "Ranking URLs, one per line, in rank order",
+    manualNote:
+      "Rank 1 still carries the 20 percent weight and rank 10 carries 2.5 percent, exactly as it would with a live search result.",
+    deepMode: "Send full competitor text to the model",
+    submit: "Analyze search results",
+    submitSignedOut: "Sign up to analyze search results",
+    draftKept:
+      "Your keyword and settings are kept while you create an account, so you will not have to type them again.",
+    errorHelp: "Check the keyword and try again. If this mentions a provider or a key, open {settings} to fix it.",
+  },
+
+  stepper: {
+    progress: (p: { done: number; total: number }) => `${p.done} of ${p.total} steps complete`,
+    done: "Done",
+    running: "Working",
+    failed: "Failed",
+    skipped: "Skipped",
+    pending: "Waiting",
+  },
+
+  job: {
+    keywordLabel: "Target keyword",
+    downloadAll: "Download everything",
+    copyAll: "Copy everything",
+    newResearch: "New research",
+    resultsVia: (p: { provider: string }) => `Results via ${p.provider}`,
+    notFoundTitle: "This job is not here",
+    notFoundBody:
+      "It may have been removed. Your other jobs are still listed in the history.",
+    startNew: "Start a new job",
+    openHistory: "Open history",
+    unreachableTitle: "Could not reach the server",
+    unreachableBody: "The server may have stopped. Start it again, then reload this page.",
+    loading: "Loading this job",
+    working: "Working",
+    progress: "Progress",
+    leaveOpen: "This page updates on its own. You can leave it open or come back later.",
+    failedTitle: "This run stopped before it finished",
+    runAgain: "Run the generation again",
+    checkSettings: "Check provider settings",
+    differentKeyword: "Start a different keyword",
+    troubleshooting: "Open troubleshooting",
+    phase: {
+      pending: "Getting ready",
+      searching: "Asking the search provider for the ranking pages",
+      scraping: "Opening each ranking page and reading it",
+      classifying: "Deciding what kind of page each result is",
+      analyzing: "Studying what each competitor covers",
+      scoring: "Applying the rank weights",
+      aggregating: "Comparing all the pages against each other",
+      briefing: "Writing the brief",
+      outlining: "Structuring the outline",
+      writing: "Writing the draft",
+      optimizing: "Auditing the draft and fixing what it flags",
+    },
+    gate: {
+      supported: "This search result supports your content type",
+      low: "Low content type fit",
+      supportedBody: (p: { type: string }) =>
+        `Google is rewarding ${p.type} pages for this keyword. Choose how far to run and start.`,
+      lowBody: (p: { matched: number; evaluated: number; type: string }) =>
+        `Only ${p.matched} of ${p.evaluated} ranking pages are a ${p.type}.`,
+      recommend: (p: { type: string }) =>
+        ` A ${p.type} fits this result better, though you can still go ahead if that is the plan.`,
+      deliberate: " You can still go ahead if that is the plan.",
+      noAi: "No AI provider is set up, so nothing can be generated yet. Add one in {settings}, or open the research data tab and copy the analysis prompt into a chat.",
+      runUpTo: "How far to run",
+      generate: "Generate",
+      startOver: "Start over with different inputs",
+      readScore: "How do I read this score?",
+    },
+    tabs: {
+      results: "Score and results",
+      brief: "Brief",
+      outline: "Outline",
+      content: "Content",
+      data: "Research data",
+    },
+    empty: {
+      briefTitle: "No brief yet",
+      briefBody: "The brief is the first thing generated from the research above.",
+      briefAction: "Generate the brief",
+      outlineTitle: "No outline yet",
+      outlineBody: "The outline is built from the brief, section by section.",
+      outlineAction: "Add the outline",
+      contentTitle: "No content yet",
+      contentBody: "The draft is written from the saved brief and outline.",
+      contentAction: "Write the draft",
+    },
+    cost: (p: { calls: number; input: string; output: string }) =>
+      `${p.calls} model calls, ${p.input} tokens in and ${p.output} out.`,
+    editedByHand: " Edited by hand after generation.",
+    math: {
+      title: "How the score was worked out",
+      body: (p: { type: string }) =>
+        `Each rank carries a fixed weight. A page whose type matches ${p.type} adds its weight and a page that does not subtract it. No model is involved in this number.`,
+      rank: "Rank",
+      weight: "Weight",
+      detected: "Detected type",
+      match: "Match",
+      change: "Change",
+      total: "Total",
+      yes: "yes",
+      no: "no",
+    },
+  },
+
+  continuePanel: {
+    carryOn: "Carry on from here",
+    rework: "Rework this job",
+    kept: (p: { list: string }) =>
+      `Already made: ${p.list}. Anything you edited by hand is kept as it is, so continuing never rewrites work you have corrected.`,
+    runUpTo: "Run up to",
+    nextProduces: (p: { what: string }) =>
+      `The next step produces ${p.what}. Picking a deeper level runs the steps in between as well.`,
+    allDone: "Everything this job can produce is done. You can still rewrite any stage below.",
+    noAi: "No AI provider is set up, so nothing can be generated. Add one in Settings first.",
+    showRewrite: "Rewrite a stage instead",
+    hideRewrite: "Hide rewrite options",
+    rewrite: "Rewrite",
+    rewriteIt: "Rewrite it",
+    rewriteNote:
+      "This discards the chosen stage and everything built from it, then makes them again. Edits to those stages are lost.",
+    action: {
+      aggregate: "Analyze the competitors",
+      brief: "Generate the brief",
+      outline: "Add the outline",
+      draft: "Write the draft",
+      qa: "Run the audit and polish",
+    },
+    produces: {
+      aggregate: "competitor findings",
+      brief: "the SEO brief",
+      outline: "a section by section outline",
+      draft: "the first draft",
+      qa: "the audited final version",
+    },
+    redo: {
+      aggregate: "Competitor analysis and everything after it",
+      brief: "Brief and everything after it",
+      outline: "Outline and everything after it",
+      draft: "Draft and everything after it",
+      qa: "Audit and polish only",
+    },
+  },
+
+  score: {
+    fitTitle: "Content type fit",
+    verdict: {
+      excellent: "Excellent fit",
+      strong: "Strong fit",
+      moderate: "Moderate fit",
+      weak: "Weak fit",
+      poor: "Poor fit",
+    },
+    minus: "minus 100%",
+    zero: "0%",
+    plus: "plus 100%",
+    summary: (p: {
+      matched: number;
+      evaluated: number;
+      type: string;
+      added: number;
+      subtracted: number;
+    }) =>
+      `${p.matched} of ${p.evaluated} ranking pages are a ${p.type}. Matching ranks added ${p.added}% and the rest subtracted ${p.subtracted}%.`,
+    bestFormat: (p: { type: string }) =>
+      `The format that scores highest on this search result is ${p.type}.`,
+    distribution: "What kind of pages rank",
+    searchIntent: "Search intent",
+    userIntent: "User intent",
+    agreement: (p: { percent: number }) => `${p.percent}% of the ranking pages agree`,
+  },
+
+  serp: {
+    title: "Ranking pages",
+    noAds: "Paid placements are excluded",
+    whyType: "Why this type: ",
+    confidence: (p: { percent: number }) => ` (${p.percent}% confidence)`,
+    wordsRead: (p: { count: string }) => `${p.count} words read`,
+    notReadable: "Not readable",
+    notReadableBecause: (p: { error: string }) => `Not readable: ${p.error}`,
+    schema: (p: { list: string }) => `Schema: ${p.list}`,
+    metaTitle: "Title: ",
+    metaDescription: "Description: ",
+    notClassified: "Not classified",
+  },
+
+  history: {
+    title: "Research history",
+    intro:
+      "Every job is kept, including the ones you decided not to write. Compare the scores to see which keyword is worth the effort.",
+    emptyTitle: "No research yet",
+    emptyBody:
+      "Start with one keyword you already write about. The first run tells you whether the format you had in mind is the one Google is rewarding.",
+    emptyAction: "Run the first keyword",
+    confirmDelete: "Delete this job and everything it produced? This cannot be undone.",
+    status: {
+      completed: "Complete",
+      failed: "Stopped",
+      awaiting_decision: "Waiting for you",
+      pending: "Queued",
+      running: "Working",
+    },
+  },
+
+  researchData: {
+    title: "Research data",
+    promptTitle: "Competitor analysis prompt",
+    promptNote:
+      "Every page that was read, formatted with the research instruction. The tool sends this on its own. Copy it if you would rather run the analysis in a chat yourself.",
+    copyPrompt: "Copy prompt",
+    previewCut: "Preview cut short. The copy button copies all of it.",
+    files: {
+      bundle: { label: "Everything in one file", note: "Score, intent, brief, outline and content" },
+      masterPrompt: {
+        label: "Competitor analysis prompt",
+        note: "All ten pages, ready to paste into a chat",
+      },
+      serp: { label: "Search results", note: "The organic results that were used" },
+      competitors: {
+        label: "Pages that were read",
+        note: "Metadata, headings and extracted body text",
+      },
+      classifications: { label: "Page classifications", note: "The detected type behind each rank" },
+      analyses: { label: "Per page analysis", note: "Structured findings for each competitor" },
+      score: { label: "Score breakdown", note: "Weight and delta per rank" },
+      aggregate: { label: "Combined findings", note: "Patterns and gaps across all pages" },
+      brief: { label: "Brief", note: "" },
+      outline: { label: "Outline", note: "" },
+      draft: { label: "First draft", note: "Before the audit fixes" },
+      final: { label: "Final content", note: "" },
+      qa: { label: "Audit report", note: "" },
+    },
+  },
+
+  copy: {
+    briefTitle: "Copy the whole brief as Markdown",
+    outlineTitle: "Copy the whole outline as Markdown",
+    contentTitle: "Copy the whole document as Markdown",
+    everythingTitle: "Copy the brief, outline and content together",
+    note: "Paste straight into Google Docs, WordPress or Notion.",
+    copiedNote: "Copied. Paste into Google Docs, WordPress or Notion.",
+    copyBrief: "Copy brief",
+    copyOutline: "Copy outline",
+    copyContent: "Copy content",
+    copyEverything: "Copy everything",
+  },
+
+  auth: {
+    signInTitle: "Sign in",
+    signInIntro: "Your API keys and your research history are tied to your account.",
+    signUpTitle: "Create an account",
+    signUpIntro:
+      "You bring your own API keys, so nothing you run costs anyone else anything. The tutorial shows you how to get both keys free.",
+    name: "Name",
+    email: "Email",
+    phone: "Phone number",
+    password: "Password",
+    passwordHint:
+      "At least 10 characters. There is no password reset by email, so keep it somewhere safe.",
+    signIn: "Sign in",
+    signingIn: "Signing in",
+    createAccount: "Create account",
+    creatingAccount: "Creating account",
+    noAccount: "No account yet?",
+    createOne: "Create one",
+    haveAccount: "Already have an account?",
+    generic: "That did not work. Try again.",
+    accountTitle: "Your account",
+    accountIntro: "Your API keys live in {settings}, separately from your account details.",
+    yourDetails: "Your details",
+    changePassword: "Change password",
+    changePasswordNote:
+      "Changing it signs you out everywhere else. There is no reset by email, so keep the new one somewhere safe.",
+    currentPassword: "Current password",
+    newPassword: "New password",
+    passwordChanged: "Password changed. Every other device has been signed out.",
+    signOut: "Sign out",
+    signingOut: "Signing out",
+    signOutNote:
+      "Your research and your keys stay on the account. Signing in again brings them back.",
+  },
+
+  editor: {
+    briefTitle: "SEO brief",
+    briefNote:
+      "Every field here is editable. What you save is what the outline and the draft are built from, so corrections you make now carry through the rest of the run.",
+    briefDeleteConfirm: "Delete this brief? The research and the score stay, so you can rebuild it.",
+    outlineTitle: "Content outline",
+    outlineNote:
+      "Rewrite headings, reorder sections, or drop the ones you do not want. The draft is written from the saved version of this outline.",
+    outlineDeleteConfirm: "Delete this outline? The brief stays, so the outline can be rebuilt from it.",
+    outlineSummary: (p: { sections: number; words: string }) =>
+      `${p.sections} sections, about ${p.words} words`,
+    contentDeleteConfirm:
+      "Delete this content? The brief and outline are kept, so you can rewrite it.",
+    draftTitle: "Draft",
+    finalTitle: "Final content",
+    metadata: "Metadata",
+    section: {
+      positioning: "Positioning",
+      titles: "Titles and descriptions",
+      intent: "Intent and audience",
+      coverage: "Coverage and gaps",
+      structure: "Structure",
+      pageMetadata: "Page metadata",
+      closing: "Closing",
+    },
+    field: {
+      topic: "Topic",
+      intro: "Intro direction",
+      mainKeyword: "Main keyword",
+      slug: "Slug",
+      contentAngle: "Content angle",
+      relatedKeywords: "Related keywords",
+      metaTitleOptions: "Meta title options",
+      metaDescriptionOptions: "Meta description options",
+      h1Options: "H1 options",
+      searchIntent: "Search intent",
+      userIntent: "User intent",
+      painPoints: "Pain points",
+      solutions: "Solutions",
+      semanticQueries: "Semantic queries",
+      entityQueries: "Entity queries",
+      contentGaps: "Content gaps",
+      competitorGaps: "Competitor gaps",
+      keywordCoverage: "Keyword coverage",
+      term: "Term",
+      whereItAppears: "Where it should appear",
+      contentFormat: "Content format",
+      headingSkeleton: "Heading skeleton",
+      faq: "FAQ",
+      question: "Question",
+      howToAnswer: "How to answer it",
+      title: "Title",
+      h1: "H1",
+      metaTitle: "Meta title",
+      metaDescription: "Meta description",
+      heading: "Heading",
+      level: "Level",
+      targetWords: "Target words",
+      purpose: "Purpose",
+      keyPoints: "Key points",
+      entities: "Entities",
+      questionsAnswered: "Questions answered",
+      writerNote: "Note for the writer",
+    },
+    add: {
+      keyword: "Add a keyword",
+      metaTitle: "Add a meta title",
+      metaDescription: "Add a meta description",
+      h1: "Add an H1",
+      painPoint: "Add a pain point",
+      solution: "Add a solution",
+      query: "Add a query",
+      entity: "Add an entity",
+      gap: "Add a gap",
+      competitorGap: "Add a competitor gap",
+      term: "Add a term",
+      heading: "Add a heading",
+      question: "Add a question",
+      keyPoint: "Add a key point",
+      section: "Add a section",
+    },
+    sectionNumber: (p: { index: number }) => `Section ${p.index}`,
+    moveUp: "Move up",
+    moveDown: "Move down",
+    remove: "Remove",
+    qa: {
+      title: "SEO quality audit",
+      outOf: (p: { score: number }) => `${p.score} of 100`,
+      issues: (p: { count: number; label: string }) =>
+        `${p.count} ${p.label} were found and rewritten`,
+      issue: "issue",
+      issues_other: "issues",
+    },
+    toolbar: {
+      bold: "Bold",
+      italic: "Italic",
+      list: "List",
+      numbered: "Numbered",
+      quote: "Quote",
+    },
+    preparing: "Preparing the editor",
+    bodyPlaceholder: "The body of the article goes here",
+  },
+
+  settingsPage: {
+    title: "Settings",
+    intro:
+      "Your keys are encrypted and stored against your account. They are only ever used on the server for your own jobs, and are never sent back to the browser after you save them.",
+    needHelp: "Not sure where to get these? {tutorial} walks through both of them.",
+    tutorialLink: "The tutorial",
+  },
+
+  errors: {
+    notFoundTitle: "That page does not exist",
+    notFoundBody:
+      "The address may be mistyped, or the page may have moved. Everything the tool can do is reachable from the menu above.",
+    goHome: "Go to the start page",
+    openTutorialLink: "Open the tutorial",
+    crashTitle: "Something went wrong",
+    crashBody:
+      "The page stopped before it finished loading. Your research and your saved keys are not affected.",
+    tryAgain: "Try loading it again",
+    ifItKeeps:
+      "If it keeps happening, the server may have stopped. Start it again, then reload this page.",
+  },
+
+  settingsForm: {
+    aiTitle: "AI provider",
+    aiIntro:
+      "Powers classification, competitor analysis, the brief, the outline, the draft and the audit. Everything else in the tool works without it.",
+    aiHelpLink: "How to get a free NVIDIA key",
+    anthropicOption: "Anthropic",
+    anthropicNote: "Claude models, paid per token.",
+    openaiOption: "OpenAI-compatible endpoint",
+    openaiNote: "NVIDIA NIM, Groq, OpenRouter, Together, a local Ollama.",
+    anthropicKey: "Anthropic API key",
+    getOneAt: "Get one at {console}.",
+    workspaceId: "Workspace ID, only for identity-linked keys",
+    strategyModel: "Strategy model",
+    fastModel: "Fast model",
+    strategyModelLong: "Strategy model, used for the brief, outline and writing",
+    fastModelLong: "Fast model, used for classification and page analysis",
+    preset: "Endpoint preset",
+    apiKey: "API key",
+    baseUrl: "Base URL",
+    baseUrlNote: "Must end in /v1, because the tool adds the rest of the address itself.",
+    concurrency: "Concurrent AI requests",
+    concurrencyNote:
+      "Free tiers normally allow a single request at a time and refuse anything else. Leave this at 1 unless you know your plan allows more. Requests are queued, never dropped.",
+    testConnection: "Test connection",
+    testing: "Testing",
+    saveFirst: "Save first, then test. A queued free tier can take a couple of minutes to answer.",
+    connected: "Connected to {provider}. {model} replied, so content generation is ready.",
+    serpTitle: "Search results provider",
+    serpIntro:
+      "Without a key the tool falls back to keyless engines, which are usually blocked or degraded. For country accurate Google results add one of these. Serper.dev is the cheapest to start with.",
+    serpHelpLink: "How to get a free Serper key",
+    activeProvider: "Active provider",
+    resolvingTo: "Currently resolving to: {provider}",
+    noProviderKey: "no provider key, free engines only, which are often blocked",
+    serperKey: "Serper.dev API key",
+    serpApiKey: "SerpApi key",
+    dataForSeoLogin: "DataForSEO login",
+    dataForSeoPassword: "DataForSEO password",
+    dataForSeoLoginHint: "The email you use for DataForSEO",
+    scrapingTitle: "Reading the pages",
+    scrapingIntro:
+      "Pages are fetched and read on the server at no cost. A Firecrawl key is optional and only rescues pages that block the reader or build themselves with JavaScript.",
+    firecrawlKey: "Firecrawl API key, optional",
+    scrapeConcurrency: "Pages read at once",
+    presets: {
+      nvidia:
+        "Free tier. These two answer in seconds. moonshotai/kimi-k3 is also available and writes better, but on the free plan it is throttled hard, so expect refusals and about two minutes of queue per call.",
+      groq: "Very fast. Check the model list in your Groq console.",
+      openrouter: "Routes to many providers with one key. Model ids look like vendor slash model.",
+      together: "Hosting for open weight models.",
+      custom:
+        "Any server that speaks the OpenAI chat completions API, including a local Ollama or vLLM.",
+      customLabel: "Custom endpoint",
+    },
+    saveSettings: "Save settings",
+    saved: "Saved",
+    stored: "Stored: {masked}, paste a new value to replace",
+    storedShort: "Stored, paste a new value to replace",
+    notSet: "not set",
+    autoProvider: "Auto, use the first one that has a key",
+    noKeyNeeded: "no key needed",
+  },
+
+  catalog: {
+    country: countryNames,
+    language: languageNames,
+    contentType: {
+      article: {
+        label: "Article",
+        description: "Blog post, guide, listicle, how-to, news or review article.",
+      },
+      landing_page: {
+        label: "Landing Page",
+        description: "Commercial page: service, product, category or money page.",
+      },
+      youtube: {
+        label: "YouTube Title & Description",
+        description: "Video title options plus an optimized description and tags.",
+      },
+      forum_post: {
+        label: "Forum Post",
+        description: "Community answer or discussion thread post.",
+      },
+      instagram_caption: {
+        label: "Instagram Caption",
+        description: "Caption, hook and hashtag set for a post or carousel.",
+      },
+      tiktok_caption: {
+        label: "TikTok Caption",
+        description: "Caption, hook and hashtags for a TikTok video.",
+      },
+    } as Record<string, { label: string; description: string }>,
+    internalType: {
+      article: "Article",
+      guide: "Guide",
+      listicle: "Listicle",
+      how_to: "How-to",
+      news: "News",
+      review: "Review",
+      comparison: "Comparison",
+      landing_page: "Landing Page",
+      product_page: "Product Page",
+      category_page: "Category Page",
+      homepage: "Homepage",
+      tool_page: "Tool Page",
+      directory: "Directory",
+      forum: "Forum",
+      qa_community: "Q&A Community",
+      video: "Video",
+      social_post: "Social Post",
+      other: "Other",
+    } as Record<string, string>,
+    depth: {
+      brief: {
+        label: "Brief only",
+        description: "Competitor intelligence and the full SEO brief. Stops there.",
+      },
+      outline: {
+        label: "Brief and outline",
+        description: "Adds the section by section content outline built from the brief.",
+      },
+      draft: {
+        label: "Brief, outline and draft",
+        description: "Writes the first draft. Skips the quality audit and the polish pass.",
+      },
+      full: {
+        label: "Full content with SEO QA and polish",
+        description: "Everything, then audits the draft and rewrites what the audit flags.",
+      },
+    } as Record<string, { label: string; description: string }>,
+  },
+};
+
+export type Dictionary = typeof en;
