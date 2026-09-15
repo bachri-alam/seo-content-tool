@@ -25,6 +25,29 @@ export async function requireUser(returnTo?: string): Promise<SessionUser> {
 }
 
 /**
+ * The address the browser actually used.
+ *
+ * Behind a reverse proxy the URL this process sees is the internal one it was
+ * forwarded to, so comparing against `request.url` rejects every genuine
+ * request the moment the app is deployed. The proxy reports the address the
+ * browser asked for in `x-forwarded-host`; `host` is what a direct connection
+ * carries; `request.url` stays as the last resort.
+ *
+ * Trusting the forwarded header is safe for this check: a page cannot make a
+ * browser send it on a cross site request without a preflight this app never
+ * approves, and anyone able to set it by hand is not carrying a victim's
+ * cookies in the first place.
+ */
+function publicHost(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-host");
+  const first = forwarded?.split(",")[0]?.trim();
+  if (first) return first;
+  const host = request.headers.get("host")?.trim();
+  if (host) return host;
+  return new URL(request.url).host;
+}
+
+/**
  * A cross site form post cannot read the response, but it can still cause a
  * write. The session cookie is already sameSite lax; this rejects the rest.
  */
@@ -33,7 +56,7 @@ export function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (!origin) return true; // Not sent by same origin form posts in some browsers.
   try {
-    return new URL(origin).host === new URL(request.url).host;
+    return new URL(origin).host === publicHost(request);
   } catch {
     return false;
   }

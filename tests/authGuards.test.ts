@@ -81,4 +81,39 @@ describe("sameOrigin", () => {
   it("allows a write with no origin header", () => {
     expect(sameOrigin(make("POST"))).toBe(true);
   });
+
+  /**
+   * Behind a proxy the request arrives on an internal address, so the check has
+   * to trust the address the proxy says the browser asked for. Comparing the
+   * origin against the internal URL rejected every real sign in on Railway.
+   */
+  const proxied = (origin: string, forwardedHost: string) =>
+    new Request("http://seo-content-tool.railway.internal:3000/api/auth/signin", {
+      method: "POST",
+      headers: { origin, "x-forwarded-host": forwardedHost },
+    });
+
+  it("allows a write that reached the proxy on this site's address", () => {
+    expect(
+      sameOrigin(proxied("https://tool.up.railway.app", "tool.up.railway.app")),
+    ).toBe(true);
+  });
+
+  it("still rejects another site when proxied", () => {
+    expect(sameOrigin(proxied("https://evil.com", "tool.up.railway.app"))).toBe(false);
+  });
+
+  it("reads only the first entry when several proxies have appended one", () => {
+    expect(
+      sameOrigin(proxied("https://tool.up.railway.app", "tool.up.railway.app, internal.lb")),
+    ).toBe(true);
+  });
+
+  it("falls back to the host header when nothing was forwarded", () => {
+    const request = new Request("http://127.0.0.1:3000/api/auth/signin", {
+      method: "POST",
+      headers: { origin: "https://tool.example.com", host: "tool.example.com" },
+    });
+    expect(sameOrigin(request)).toBe(true);
+  });
 });
